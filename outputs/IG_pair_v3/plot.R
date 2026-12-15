@@ -3,7 +3,7 @@ v=subset(read.csv("samples.csv"),cohort=="GSE73661");w=read.csv("visit.csv");q=r
 e=read.csv("effects.csv");l=read.csv("limma.csv")
 ink="#183348";teal="#096C73";brick="#C45124";grey="#6A8192";purple="#685197"
 draw=function(){
- par(oma=c(4.13,0,0,0),family="Arial",mar=c(2.65,3.9,2.25,.9),mgp=c(1.9,.48,0),tcl=-.22,fg=ink,col=ink,col.axis=ink,col.lab=ink,cex.axis=.9,bty="l",las=1)
+ par(oma=c(.55,0,0,0),family="Arial",mar=c(2.65,3.9,2.25,.9),mgp=c(1.9,.48,0),tcl=-.22,fg=ink,col=ink,col.axis=ink,col.lab=ink,cex.axis=.9,bty="l",las=1)
  layout(matrix(1:4,2,byrow=T),heights=c(.89,1.11))
  hd=function(i,b){mtext(LETTERS[i],3,at=par("usr")[1]-.113*diff(par("usr")[1:2]),adj=0,line=.8,font=2,cex=1.22);mtext(b,3,at=par("usr")[1],adj=0,line=.8,font=2,cex=1.02)}
  for(i in 1:2){
@@ -66,9 +66,9 @@ draw=function(){
  segments(a$L,y,a$U,y,col=cl,lwd=1.35);points(a$delta,y,pch=16,col=cl,cex=.93)
  if(i==4)text(a$delta,y+.62,sprintf("q = %.3f",a$adj.P.Val),cex=.85,col=ink)
  }
- mtext("C–D   Drop 17 excludes longitudinal matches. Drop 21 excludes all baseline matches.",side=1,outer=TRUE,adj=.045,line=.43,cex=.86,col=ink)
- mtext("D   Only GSE16879 matches to GSE73661 are removed. All 22 GSE12251 participants remain.",side=1,outer=TRUE,adj=.045,line=1.49,cex=.86,col=ink)
- mtext("D   q values use Benjamini–Hochberg adjustment across 20,845 genes separately in each scenario.",side=1,outer=TRUE,adj=.045,line=2.55,cex=.86,col=ink)
+
+
+
 }
 ragg::agg_png("Figure5G_audit.png",width=7,height=5.8,units="in",pointsize=9,res=300);draw();dev.off()
 cairo_pdf("Figure5G_audit.pdf",width=7,height=5.8,pointsize=9);draw();dev.off()

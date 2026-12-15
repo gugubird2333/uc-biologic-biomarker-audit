@@ -235,7 +235,7 @@ fig4=function(){
     panel()
   }
  }
- txt(12,379,"* Exploratory stroma score. All estimates show 95% CIs after NNLS adjustment. GSE92415 also includes baseline Mayo.",8.1)
+
  panel()
 }
 # S1. Empirical null distributions
