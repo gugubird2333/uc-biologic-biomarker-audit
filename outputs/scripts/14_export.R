@@ -1,0 +1,20 @@
+options(Seurat.object.assay.version="v3")
+suppressPackageStartupMessages(library(Seurat))
+rd=function(f)readRDS(paste0("work/processed/",f,".rds"))
+x=rd("pilot");cls=rd("classes");fit=rd("fit")
+stopifnot(identical(colnames(x),cls$cell),identical(rownames(x@graphs$RNA_snn),cls$cell),identical(cls$coef,fit$Coefs))
+x$Scissor_class=cls$class
+x$Scissor_coef=cls$coef
+saveRDS(x,"outputs/UC_Scissor_pilot.rds")
+alluc=rd("UC_Seurat_v3")
+stopifnot(ncol(alluc)==14274,ncol(x)==5035)
+alluc$Scissor_class=cls$class[match(colnames(alluc),cls$cell)]
+stopifnot(sum(!is.na(alluc$Scissor_class))==ncol(x))
+saveRDS(alluc,"outputs/UC_Seurat_v3.rds")
+g=c("GSE23597","GSE16879","GSE73661");v=setNames(lapply(g,rd),g)
+b=rd("baseline")
+for(id in g)stopifnot(identical(colnames(v[[id]]),b$patient[b$gse==id]))
+saveRDS(list(patients=b,expression=v,fit=fit),"outputs/Bulk_and_fit.rds")
+print(table(readRDS("outputs/UC_Seurat_v3.rds")$Scissor_class,useNA="ifany"))
+print(dim(readRDS("outputs/UC_Scissor_pilot.rds")))
+print(sapply(readRDS("outputs/Bulk_and_fit.rds")$expression,dim))

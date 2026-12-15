@@ -1,0 +1,15 @@
+library(pROC)
+sig=read.csv("outputs/pilot/frozen_signature.csv")
+m=readRDS("work/processed/GSE16879.rds")
+b=readRDS("work/processed/baseline.rds")
+b=b[b$gse=="GSE16879",];stopifnot(identical(b$patient,colnames(m)),all(sig$gene%in%rownames(m)))
+score=apply(m,2,function(x)mean(rank(x,ties.method="average")[sig$gene])/length(x))
+r=roc(b$NR,score,levels=c(0,1),direction="<",quiet=T)
+set.seed(20261214)
+ci=ci.auc(r,method="bootstrap",boot.n=2000,stratified=T)
+p=wilcox.test(score[b$NR==1],score[b$NR==0],alternative="greater",exact=TRUE)$p.value
+ap=mean(sapply(score[b$NR==1],function(x)mean(b$NR[score>=x])))
+out=data.frame(cohort="GSE16879",state=sig$state[1],R=sum(b$NR==0),NR=sum(b$NR==1),auc=as.numeric(auc(r)),lower=ci[1],upper=ci[3],average_precision=ap,null_precision=mean(b$NR),p_one_sided=p)
+print(out);write.csv(out,"outputs/pilot/external.csv",row.names=F)
+write.csv(data.frame(b,score),"outputs/pilot/external_scores.csv",row.names=F)
+

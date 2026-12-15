@@ -1,0 +1,5 @@
+"split","source","reference","model","cells","my","state","genes"
+1,"UC1/UC3/UC5","UC2/UC4/UC6","tissue",450,44,3,1475
+1,"UC1/UC3/UC5","UC2/UC4/UC6","myeloid",227,227,28,1393
+2,"UC2/UC4/UC6","UC1/UC3/UC5","tissue",450,55,9,1475
+2,"UC2/UC4/UC6","UC1/UC3/UC5","myeloid",226,226,57,1404

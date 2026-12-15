@@ -1,0 +1,9 @@
+series,platform,included_arrays,within_series_people,role,url
+GSE23597,GPL570,32,31,IFX discovery,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE23597
+GSE16879,GPL570,24,24,IFX overlap,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE16879
+GSE73661,GPL6244,23,23,IFX subset,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73661
+GSE14580,GPL570,24,24,overlap reference,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE14580
+GSE12251,GPL570,23,22,overlap reference and discovery case,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE12251
+GSE92415,GPL13158,87,87,golimumab and placebo,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92415
+GSE206285,GPL13158,550,550,ustekinumab and placebo,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206285
+GSE214695,scRNA-seq,,6,UC reference 14274 cells,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214695

@@ -1,0 +1,31 @@
+source("outputs/Phase1B/scripts/common.R")
+out="outputs/Phase56/"
+grid=read.csv(paste0(out,"grid.csv"))
+bind=function(prefix,ids)do.call(rbind,lapply(ids,function(i){
+ d=read.csv(paste0("work/p56/",prefix,i,".csv"))
+ for(n in names(grid))stopifnot(all(d[[n]]==grid[[n]][i]))
+ d
+}))
+a=bind("main",1:nrow(grid));b=bind("budget",1:400)
+stopifnot(nrow(a)==2*nrow(grid),nrow(b)==400,all(is.finite(a$adjP)))
+core=a[a$n==31&a$base==.1&a$delta==.1,]
+stopifnot(nrow(core)==800,all(abs(core$crude[core$model=="tissue"]-b$crude)<1e-8))
+b$model="budget";b$lambda=NA_real_
+z=rbind(core,b[,names(core)])
+metrics=function(v){
+ tissue=v$model[1]!="myeloid";ok=v$fraction>=.05&v$fraction<=.2
+ data.frame(B=nrow(v),anypos=mean(v$pos>0),frac=median(v$fraction),pass=mean(ok),my_hit=if(tissue)mean(v$myP<.05) else NA,my_pass=if(tissue)mean(v$myP<.05&ok) else NA,state_hit=mean(v$stateP<.05),state_pass=mean(v$stateP<.05&ok),recall=mean(v$recall),other=mean(v$other),flags=sum(v$flag!=0),raw=mean(v$crude>0&v$rawP<.05),adjusted=mean(v$adj>0&v$adjP<.05),raw_two=mean(v$rawP<.05),adj_two=mean(v$adjP<.05),mean_crude=mean(v$crude),mean_adj=mean(v$adj))
+}
+summ=function(z,k)do.call(rbind,lapply(split(z,z[k],drop=T),function(v)data.frame(v[1,k,drop=F],metrics(v))))
+s=summ(z,c("model","scenario"));print(s,digits=3)
+wt(s,"core");wt(summ(z,c("model","scenario","split")),"by_split")
+wt(summ(subset(a,scenario=="B"),c("model","n","base","delta")),"gradient");wt(a,"simulations");wt(b,"budget")
+r=bind("rel",which(grid$n==31&grid$base==.1&grid$delta==.1&grid$j<=20))
+r=merge(r,subset(core,model=="tissue")[,c("j","scenario","myP","fraction")],by=c("j","scenario"))
+stopifnot(nrow(r)==80,all(is.na(r$p)==(r$selected==0)))
+wt(r,"sim_reliability")
+q=do.call(rbind,lapply(split(r,r$scenario),function(d){
+ sig=!is.na(d$p)&d$p<.05
+ data.frame(scenario=d$scenario[1],total=nrow(d),tested=sum(!is.na(d$p)),significant=sum(sig),my_significant=sum(sig&d$myP<.05),all_gates=sum(sig&d$myP<.05&d$fraction>=.05&d$fraction<=.20),flags=sum(d$flags))
+}))
+print(q);wt(q,"sim_reliability_summary")

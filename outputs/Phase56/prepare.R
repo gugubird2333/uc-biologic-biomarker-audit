@@ -1,0 +1,5 @@
+library(Matrix)
+load("work/processed/Scissor_cache.RData")
+network=as(Matrix(network,sparse=TRUE),"generalMatrix")
+stopifnot(inherits(network,"dgCMatrix"))
+save(X,Y,network,file="work/p56/global.RData",compress=FALSE)

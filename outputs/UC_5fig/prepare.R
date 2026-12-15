@@ -1,0 +1,20 @@
+# Optional refresh from an existing outputs/ directory. No patient IDs exported.
+args=commandArgs(trailingOnly=TRUE)
+o=if(length(args)) args[1] else ".."
+rd=function(f) read.csv(file.path(o,paste0(f,".csv")))
+save_data=function(x,f) write.csv(x,file.path("data",paste0(f,".csv")),row.names=FALSE)
+dir.create("data",showWarnings=FALSE)
+z=rd("Overlap/target")
+pair=function(f) with(rd(paste0("Overlap/",f)),r[mnn])
+obs=list(pair("match_14580"),pair("match_12251"),z$r[z$mnn],z$post_r[z$post_mnn],pair("aux16879_23597"))
+S=rd("Overlap/summary")
+stopifnot(all(lengths(obs)==S$n[1:5]),max(abs(vapply(obs,median,0)-S$median_r[1:5]))<1e-8)
+save_data(data.frame(group=rep(1:5,lengths(obs)),r=unlist(lapply(obs,sort))),"pairs")
+save_data(S,"summary")
+for(n in c("negative_draws","platform_draws")) save_data(rd(paste0("Overlap/",n)),n)
+for(n in c("pool","leakage","transfer","disjoint")) save_data(rd(paste0("Bias/",n)),n)
+save_data(rd("Freeze/correlations"),"correlations")
+M=subset(rd("Phase4/joint"),method=="ML"&track=="NNLS"&endpoint!="W8_nonhealing")
+save_data(M,"joint")
+for(n in c("reliability1000","null1000","primary")) save_data(rd(paste0("Phase56/",n)),n)
+
