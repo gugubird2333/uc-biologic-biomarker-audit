@@ -2,7 +2,11 @@
 
 Release v1.1.0 includes the v1.0.0 core freeze and subsequent exploratory overlap comparisons. We examine cohort independence, cell composition and treatment interactions in ulcerative colitis. Expression matches are putative overlaps. They do not establish identity. An association with nonresponse does not show differential treatment benefit.
 
-## Regenerate all figures
+## Current seven-figure layout
+
+See [assembly instructions and table map](seven_figures/README.md) for Figures 1–7, S1–S2 and Tables S1–S11.
+
+## Regenerate the historical figures
 
 From the repository root use Python 3 and R (tested with R 4.5.2 on Windows, Arial, Cairo support and the R packages cowplot, ggplot2 and ragg). See environment/ for session records. Set RSCRIPT to the executable if Rscript is outside PATH. Set R_LIBS_USER if needed.
 
